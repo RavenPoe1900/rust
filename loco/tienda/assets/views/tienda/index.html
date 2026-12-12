@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tienda · Lección 54</title>
+  <!-- Lección 55: Turbo escucha el stream SSE y aplica los <turbo-stream> que llegan -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8/dist/turbo.es2017-esm.js"></script>
+</head>
+<body>
+  <h1>Productos</h1>
+  <turbo-stream-source src="/tienda/stream"></turbo-stream-source>
+  <ul id="lista-productos">
+    {% for p in productos %}
+      <li id="producto_{{ p.id }}">{{ p.nombre }} · ${{ p.precio }}
+        {% if p.stock == 0 %}<strong>(agotado)</strong>{% elif p.stock < 5 %}<em>(quedan {{ p.stock }})</em>{% endif %}
+      </li>
+    {% else %}
+      <li>No hay productos. Ejecuta <code>cargo loco db seed</code>.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["samples/*"]
+# Las apps de Loco (loco/) son proyectos independientes: se ejecutan desde su propia carpeta.
+exclude = ["loco"]
+
+# Versiones compartidas por todas las lecciones de samples/ (solo declara versiones;
+# los paquetes se descargan a ~/.cargo/registry). En una lección: `serde.workspace = true`
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
+sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite"] }

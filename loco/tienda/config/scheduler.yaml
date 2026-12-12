@@ -1,0 +1,22 @@
+# Lección 48 · Scheduler (generado con `cargo loco g scheduler`).
+#   cargo loco scheduler --config config/scheduler.yaml --list   → ver los trabajos
+#   cargo loco scheduler --config config/scheduler.yaml --name latido   → ejecutar uno ahora
+#   cargo loco scheduler --config config/scheduler.yaml   → arrancar el planificador
+# El scheduler es un PROCESO aparte; cada ejecución lanza un subproceso.
+# Horario: en inglés ("every 1 minute", "at 10:00 am") o cron de 7 campos EN UTC:
+#   seg min hora día-mes mes día-semana año
+output: stdout
+jobs:
+  # Ejecuta una task registrada (shell: false = es el nombre de una task de Loco)
+  limpiar_peces_lunes:
+    run: "limpiar_mascotas especie:pez dry:si"
+    schedule: "0 0 9 * * Mon *" # lunes 09:00 UTC
+    tags: ["mantenimiento"]
+
+  # Ejecuta un comando de shell
+  latido:
+    shell: true
+    run: "echo tienda viva"
+    schedule: every 1 minute
+    output: silent
+    tags: ["infra"]

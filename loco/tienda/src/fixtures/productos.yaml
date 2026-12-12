@@ -1,0 +1,20 @@
+# Lección 45 · Fixtures: datos de ejemplo que se cargan con `cargo loco db seed`.
+---
+- id: 1
+  nombre: Teclado mecánico
+  precio: 5000
+  stock: 12
+  created_at: "2026-01-01T00:00:00Z"
+  updated_at: "2026-01-01T00:00:00Z"
+- id: 2
+  nombre: Mouse inalámbrico
+  precio: 2000
+  stock: 2
+  created_at: "2026-01-01T00:00:00Z"
+  updated_at: "2026-01-01T00:00:00Z"
+- id: 3
+  nombre: Monitor 27"
+  precio: 30000
+  stock: 0
+  created_at: "2026-01-01T00:00:00Z"
+  updated_at: "2026-01-01T00:00:00Z"
